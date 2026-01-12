@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Chess - Cartoon Style</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Welcome Screen -->
+    <div id="welcome-screen" class="screen active">
+        <div class="welcome-container">
+            <h1 class="game-title">
+                <span class="title-icon">♟</span>
+                PIXEL CHESS
+                <span class="title-icon">♟</span>
+            </h1>
+            <p class="subtitle">Cartoon Edition</p>
+
+            <div class="level-selection">
+                <h2>Select Difficulty</h2>
+                <div class="level-buttons">
+                    <button class="level-btn easy" data-level="easy">
+                        <span class="level-icon">🌟</span>
+                        <span class="level-name">EASY</span>
+                        <span class="level-desc">For beginners</span>
+                    </button>
+                    <button class="level-btn medium" data-level="medium">
+                        <span class="level-icon">⚔️</span>
+                        <span class="level-name">MEDIUM</span>
+                        <span class="level-desc">Some challenge</span>
+                    </button>
+                    <button class="level-btn hard" data-level="hard">
+                        <span class="level-icon">👑</span>
+                        <span class="level-name">HARD</span>
+                        <span class="level-desc">True master</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="play-mode">
+                <button class="mode-btn" data-mode="ai">
+                    <span>🤖</span> VS Computer
+                </button>
+                <button class="mode-btn" data-mode="pvp">
+                    <span>👥</span> 2 Players
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+        <div class="game-container">
+            <!-- Game Header (Turn Indicator) -->
+            <header class="game-header">
+                <div class="turn-indicator" id="turn-indicator">
+                    <span class="turn-text">White's Turn</span>
+                </div>
+            </header>
+
+            <!-- Left Side Panel (Black Player + Controls) -->
+            <div class="side-panel-left">
+                <div class="player-info black-player">
+                    <div class="player-avatar">♚</div>
+                    <div class="player-details">
+                        <span class="player-name">Black</span>
+                        <div class="captured-pieces" id="black-captured"></div>
+                    </div>
+                </div>
+
+                <!-- Game Controls -->
+                <div class="game-controls">
+                    <button class="control-btn" id="undo-btn" title="Undo Move">
+                        <span class="btn-icon">↩</span>
+                        <span class="btn-text">Undo</span>
+                    </button>
+                    <button class="control-btn" id="new-game-btn" title="New Game">
+                        <span class="btn-icon">🔄</span>
+                        <span class="btn-text">New</span>
+                    </button>
+                    <button class="control-btn" id="menu-btn" title="Main Menu">
+                        <span class="btn-icon">🏠</span>
+                        <span class="btn-text">Menu</span>
+                    </button>
+                </div>
+
+                <!-- Game Status Messages -->
+                <div id="game-status" class="game-status"></div>
+            </div>
+
+            <!-- Chess Board -->
+            <div class="board-wrapper">
+                <div class="board-frame">
+                    <div id="chess-board" class="chess-board"></div>
+                </div>
+            </div>
+
+            <!-- Right Side Panel (White Player) -->
+            <div class="side-panel-right">
+                <div class="player-info white-player">
+                    <div class="player-avatar">♔</div>
+                    <div class="player-details">
+                        <span class="player-name">White</span>
+                        <div class="captured-pieces" id="white-captured"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div id="game-over-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-icon" id="modal-icon">👑</div>
+            <h2 id="modal-title">Game Over!</h2>
+            <p id="modal-message">White wins by checkmate!</p>
+            <div class="modal-buttons">
+                <button class="modal-btn primary" id="play-again-btn">Play Again</button>
+                <button class="modal-btn secondary" id="main-menu-btn">Main Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pawn Promotion Modal -->
+    <div id="promotion-modal" class="modal">
+        <div class="modal-content promotion-content">
+            <h2>Choose Promotion</h2>
+            <div class="promotion-pieces" id="promotion-pieces"></div>
+        </div>
+    </div>
+
+    <script src="ai.js"></script>
+    <script src="game.js"></script>
+</body>
+
+</html>
